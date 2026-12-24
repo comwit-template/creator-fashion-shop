@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { imageSchema } from "./image";
+import { pollSchema } from "./poll";
 
 const cell = z.string().trim().max(40);
 
@@ -8,6 +9,18 @@ const cell = z.string().trim().max(40);
  * 모든 칸은 비워 둘 수 있고, 비운 칸은 화면에 나오지 않는다.
  */
 export const productDetailSchema = z.object({
+  /** 협찬받은 상품이면 받은 대가를 적는다. 적으면 상품이 나오는 모든 자리에 `협찬` 이 붙는다. */
+  sponsor: z.string().trim().max(120).default(""),
+  /** 색과 길이를 손님이 투표로 정하는 상품. 비우면 투표가 없다. */
+  poll: pollSchema.nullish(),
+  /** 입어 보고 쓴 이야기. 글을 비우면 나오지 않는다. */
+  memo: z
+    .object({
+      image: imageSchema.optional(),
+      title: z.string().trim().max(60).default(""),
+      text: z.string().trim().max(1000).default(""),
+    })
+    .default({ title: "", text: "" }),
   /** 큰 사진과 짧은 글. 위에서부터 이어진다. */
   scenes: z
     .array(

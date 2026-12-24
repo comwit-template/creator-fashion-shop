@@ -3,7 +3,9 @@ import { useState } from "react";
 import { useStorefront } from "@/services/admin/state/storefront";
 import { useAdminCatalog } from "@/services/admin/state/catalog";
 import { useMedia } from "@/services/admin/state/media";
-import { type StorefrontInput } from "@/lib/storefront";
+import { creatorSchema, type StorefrontInput } from "@/lib/storefront";
+import { CreatorFields } from "./creator-fields";
+import { LookFields } from "./look-fields";
 import { Button } from "@/lib/components/ui/button";
 import { Input } from "@/lib/components/ui/input";
 import { TextField } from "@/lib/components/ui/text-field";
@@ -52,18 +54,14 @@ function Editor({ initial }: { initial: StorefrontInput }) {
     filter: s.filter,
     actions: s.actions,
   }));
+  // 날짜별 옷에 이을 상품은 위의 검색과 상관없이 모두 보여 준다.
+  const choices = useAdminCatalog((s) =>
+    s.list.load({
+      filter: { search: "", status: "active" },
+      pageable: { page: 1, limit: 100 },
+    }),
+  ).data.items;
   const [section, setSection] = useState(0);
-  function updateBanner(
-    index: number,
-    value: Partial<StorefrontInput["banners"][number]>,
-  ) {
-    setDraft((old) => ({
-      ...old,
-      banners: old.banners.map((banner, i) =>
-        i === index ? { ...banner, ...value } : banner,
-      ),
-    }));
-  }
   function updateCollection(
     index: number,
     value: Partial<StorefrontInput["collections"][number]>,
@@ -75,137 +73,27 @@ function Editor({ initial }: { initial: StorefrontInput }) {
       ),
     }));
   }
-  function move(
-    kind: "banners" | "collections",
-    index: number,
-    offset: number,
-  ) {
+  function move(index: number, offset: number) {
     setDraft((old) => {
-      const items = [...old[kind]];
+      const collections = [...old.collections];
       const target = index + offset;
-      if (target < 0 || target >= items.length) return old;
-      [items[index], items[target]] = [items[target], items[index]];
-      return { ...old, [kind]: items } as StorefrontInput;
+      if (target < 0 || target >= collections.length) return old;
+      [collections[index], collections[target]] = [
+        collections[target],
+        collections[index],
+      ];
+      return { ...old, collections };
     });
   }
   return (
     <AdminPage width="4xl">
-      <AdminSection title="홈 배너 · 진열">
-        <p className="text-body text-soft-foreground">
-          위에서부터 노출합니다. 켜진 배너가 홈 첫 지면에 표시되고, 배너가
-          없으면 상품이 바로 이어집니다.
-        </p>
+      <AdminSection title="날짜별 옷 · 진열">
         <fieldset disabled={settings.busy || media.busy} className="space-y-6">
-          <ImageField
-            label="배너 이미지 추가"
-            helperText="최대 12장. 업로드 후 설명·연결 주소를 입력하고 노출을 켜주세요."
-            disabled={draft.banners.length >= 12}
-            onImage={(image) =>
-              setDraft((old) => ({
-                ...old,
-                banners: [
-                  ...old.banners,
-                  { image, alt: "", href: "/products", enabled: false },
-                ],
-              }))
-            }
+          <LookFields
+            looks={draft.banners}
+            products={choices}
+            onChange={(banners) => setDraft((old) => ({ ...old, banners }))}
           />
-          {draft.banners.map((banner, index) => (
-            <section
-              key={banner.image.url + index}
-              className="space-y-3 rounded-card border border-border p-4"
-            >
-              <img
-                src={banner.image.url}
-                width={banner.image.width}
-                height={banner.image.height}
-                alt={banner.alt}
-                className="max-h-48 w-full object-contain"
-              />
-              <TextField label={`배너 ${index + 1} 설명`} required>
-                <Input
-                  value={banner.alt}
-                  onChange={(event) =>
-                    updateBanner(index, { alt: event.target.value })
-                  }
-                />
-              </TextField>
-              <TextField
-                label="제목"
-                helperText="비우면 사진만 나옵니다. 글자가 들어간 사진이면 비워두세요."
-              >
-                <Input
-                  value={banner.title ?? ""}
-                  maxLength={60}
-                  onChange={(event) =>
-                    updateBanner(index, { title: event.target.value })
-                  }
-                />
-              </TextField>
-              <TextField label="짧은 설명">
-                <Input
-                  value={banner.text ?? ""}
-                  maxLength={120}
-                  onChange={(event) =>
-                    updateBanner(index, { text: event.target.value })
-                  }
-                />
-              </TextField>
-              <TextField label="바탕색">
-                <Input
-                  bare
-                  type="color"
-                  className="size-9 cursor-pointer rounded-control"
-                  value={banner.color ?? "#f3f3f3"}
-                  onChange={(event) =>
-                    updateBanner(index, { color: event.target.value })
-                  }
-                />
-              </TextField>
-              <TextField label="연결 주소" required>
-                <Input
-                  value={banner.href}
-                  onChange={(event) =>
-                    updateBanner(index, { href: event.target.value })
-                  }
-                />
-              </TextField>
-              <label className="flex items-center gap-2">
-                <Checkbox
-                  checked={banner.enabled}
-                  onCheckedChange={(enabled) =>
-                    updateBanner(index, { enabled: enabled === true })
-                  }
-                />
-                홈에 노출
-              </label>
-              <div className="flex gap-2">
-                <Button
-                  disabled={index === 0}
-                  onClick={() => move("banners", index, -1)}
-                >
-                  위로
-                </Button>
-                <Button
-                  disabled={index === draft.banners.length - 1}
-                  onClick={() => move("banners", index, 1)}
-                >
-                  아래로
-                </Button>
-                <Button
-                  variant="outline"
-                  onClick={() =>
-                    setDraft({
-                      ...draft,
-                      banners: draft.banners.filter((_, i) => i !== index),
-                    })
-                  }
-                >
-                  삭제
-                </Button>
-              </div>
-            </section>
-          ))}
           <Button
             variant="outline"
             disabled={draft.collections.length >= 24}
@@ -248,7 +136,9 @@ function Editor({ initial }: { initial: StorefrontInput }) {
                   <Button
                     variant="ghost"
                     size="sm"
-                    onClick={() => updateCollection(index, { image: undefined })}
+                    onClick={() =>
+                      updateCollection(index, { image: undefined })
+                    }
                   >
                     사진 제거
                   </Button>
@@ -269,7 +159,7 @@ function Editor({ initial }: { initial: StorefrontInput }) {
                 <Button
                   disabled={index === 0}
                   onClick={() => {
-                    move("collections", index, -1);
+                    move(index, -1);
                     setSection(index - 1);
                   }}
                 >
@@ -278,7 +168,7 @@ function Editor({ initial }: { initial: StorefrontInput }) {
                 <Button
                   disabled={index === draft.collections.length - 1}
                   onClick={() => {
-                    move("collections", index, 1);
+                    move(index, 1);
                     setSection(index + 1);
                   }}
                 >
@@ -300,9 +190,7 @@ function Editor({ initial }: { initial: StorefrontInput }) {
                 </Button>
                 <Button
                   variant="outline"
-                  onClick={() =>
-                    updateCollection(index, { productIds: [] })
-                  }
+                  onClick={() => updateCollection(index, { productIds: [] })}
                 >
                   선택 초기화
                 </Button>
@@ -368,6 +256,10 @@ function Editor({ initial }: { initial: StorefrontInput }) {
               />
             </section>
           )}
+          <CreatorFields
+            creator={draft.creator ?? creatorSchema.parse({})}
+            onChange={(creator) => setDraft((old) => ({ ...old, creator }))}
+          />
           <Button onClick={() => void settings.actions.save(draft)}>
             홈 콘텐츠 저장
           </Button>

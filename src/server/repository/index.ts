@@ -8,4 +8,7 @@ export { CommerceError } from "./commerce-support";
 
 export * as notificationRepository from "./notifications";
 
+export * as preorderRepository from "./preorders";
+export * as alertRepository from "./alerts";
+export * as voteRepository from "./votes";
 export * as storefrontRepository from "./storefront";

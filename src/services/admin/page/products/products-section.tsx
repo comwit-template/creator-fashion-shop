@@ -13,7 +13,13 @@ import {
   StatusBadge,
   type ListQuery,
 } from "@/services/admin/_components/commerce";
-import type { ListFilter, ProductView } from "@/lib/commerce";
+import {
+  pollAt,
+  saleAt,
+  saleLabel,
+  type ListFilter,
+  type ProductView,
+} from "@/lib/commerce";
 import { commerceText } from "@/lib/ui-text";
 export type ProductsSectionProps = {
   query: ListQuery<ProductView>;
@@ -68,6 +74,26 @@ export function ProductsSection(props: ProductsSectionProps) {
           label={row.original.statusLabel}
         />
       ),
+    },
+    {
+      id: "sale",
+      header: "예약 판매",
+      cell: ({ row }) => {
+        const { rounds, asOf, waiting } = row.original;
+        const sale = saleAt(rounds, asOf);
+        return (
+          <div className="whitespace-nowrap">
+            {pollAt(row.original, asOf).state === "voting"
+              ? `투표 중 · ${row.original.votes?.counts.reduce((sum, n) => sum + n, 0) ?? 0}표`
+              : saleLabel(sale, asOf) || "바로 보냄"}
+            {waiting ? (
+              <small className="block text-muted-foreground">
+                알림 신청 {waiting}명
+              </small>
+            ) : null}
+          </div>
+        );
+      },
     },
     {
       accessorKey: "createdLabel",

@@ -1,6 +1,6 @@
 {
   "schemaFiles": {
-    "src/server/db/schema.ts": "877c8095acbef5491562a287b5f31f0db19685360e9e2880bb3322a9fabbb6ff",
+    "src/server/db/schema.ts": "e82f5570a535fc5cca446212a4b1a23ceadcd11c9805bddc99d2add904ef0aa7",
     "src/server/db/plugin/auth/app-schema.ts": "fa15cb45aa66a18b06a5cdd61e5eb8622b79936ca25a1e2473823ddf3169293f",
     "src/server/db/plugin/auth/admin-schema.ts": "9a8361b999bf993723dc1ba8d0587b0d09214523186607164a24097afb4c9f83"
   },
@@ -815,6 +815,12 @@
           "primaryKey": false
         },
         {
+          "name": "delivery",
+          "type": "text",
+          "nullable": false,
+          "primaryKey": false
+        },
+        {
           "name": "created_at",
           "type": "integer",
           "nullable": false,
@@ -1401,6 +1407,113 @@
       ]
     },
     {
+      "name": "open_alerts",
+      "columns": [
+        {
+          "name": "id",
+          "type": "text",
+          "nullable": false,
+          "primaryKey": true
+        },
+        {
+          "name": "product_id",
+          "type": "text",
+          "nullable": false,
+          "primaryKey": false
+        },
+        {
+          "name": "customer_id",
+          "type": "text",
+          "nullable": false,
+          "primaryKey": false
+        },
+        {
+          "name": "phone",
+          "type": "text",
+          "nullable": false,
+          "primaryKey": false
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "primaryKey": false
+        },
+        {
+          "name": "last_error",
+          "type": "text",
+          "nullable": true,
+          "primaryKey": false
+        },
+        {
+          "name": "created_at",
+          "type": "integer",
+          "nullable": false,
+          "primaryKey": false
+        },
+        {
+          "name": "updated_at",
+          "type": "integer",
+          "nullable": false,
+          "primaryKey": false
+        },
+        {
+          "name": "deleted_at",
+          "type": "integer",
+          "nullable": true,
+          "primaryKey": false
+        }
+      ],
+      "foreignKeys": [
+        {
+          "name": "open_alerts_product_id_products_id_fk",
+          "columns": [
+            "product_id"
+          ],
+          "targetTable": "products",
+          "targetColumns": [
+            "id"
+          ]
+        },
+        {
+          "name": "open_alerts_customer_id_app_auth__user_id_fk",
+          "columns": [
+            "customer_id"
+          ],
+          "targetTable": "app_auth__user",
+          "targetColumns": [
+            "id"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "name": "open_alerts_customer_uq",
+          "unique": true,
+          "columns": [
+            "product_id",
+            "customer_id"
+          ]
+        },
+        {
+          "name": "open_alerts_status_idx",
+          "unique": false,
+          "columns": [
+            "status",
+            "product_id"
+          ]
+        },
+        {
+          "name": "open_alerts_mine_idx",
+          "unique": false,
+          "columns": [
+            "customer_id",
+            "status"
+          ]
+        }
+      ]
+    },
+    {
       "name": "order_items",
       "columns": [
         {
@@ -1419,6 +1532,18 @@
           "name": "sku_id",
           "type": "text",
           "nullable": false,
+          "primaryKey": false
+        },
+        {
+          "name": "preorder_id",
+          "type": "text",
+          "nullable": true,
+          "primaryKey": false
+        },
+        {
+          "name": "shipment_id",
+          "type": "text",
+          "nullable": true,
           "primaryKey": false
         },
         {
@@ -1502,6 +1627,26 @@
           "targetColumns": [
             "id"
           ]
+        },
+        {
+          "name": "order_items_preorder_id_preorders_id_fk",
+          "columns": [
+            "preorder_id"
+          ],
+          "targetTable": "preorders",
+          "targetColumns": [
+            "id"
+          ]
+        },
+        {
+          "name": "order_items_shipment_id_shipments_id_fk",
+          "columns": [
+            "shipment_id"
+          ],
+          "targetTable": "shipments",
+          "targetColumns": [
+            "id"
+          ]
         }
       ],
       "indexes": [
@@ -1517,6 +1662,13 @@
           "unique": false,
           "columns": [
             "sku_id"
+          ]
+        },
+        {
+          "name": "order_items_preorder_idx",
+          "unique": false,
+          "columns": [
+            "preorder_id"
           ]
         }
       ]
@@ -1562,6 +1714,12 @@
         },
         {
           "name": "fulfillment_status",
+          "type": "text",
+          "nullable": false,
+          "primaryKey": false
+        },
+        {
+          "name": "delivery",
           "type": "text",
           "nullable": false,
           "primaryKey": false
@@ -1845,6 +2003,213 @@
           "unique": false,
           "columns": [
             "created_at"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "poll_votes",
+      "columns": [
+        {
+          "name": "id",
+          "type": "text",
+          "nullable": false,
+          "primaryKey": true
+        },
+        {
+          "name": "product_id",
+          "type": "text",
+          "nullable": false,
+          "primaryKey": false
+        },
+        {
+          "name": "customer_id",
+          "type": "text",
+          "nullable": false,
+          "primaryKey": false
+        },
+        {
+          "name": "choice",
+          "type": "text",
+          "nullable": false,
+          "primaryKey": false
+        },
+        {
+          "name": "created_at",
+          "type": "integer",
+          "nullable": false,
+          "primaryKey": false
+        },
+        {
+          "name": "updated_at",
+          "type": "integer",
+          "nullable": false,
+          "primaryKey": false
+        },
+        {
+          "name": "deleted_at",
+          "type": "integer",
+          "nullable": true,
+          "primaryKey": false
+        }
+      ],
+      "foreignKeys": [
+        {
+          "name": "poll_votes_product_id_products_id_fk",
+          "columns": [
+            "product_id"
+          ],
+          "targetTable": "products",
+          "targetColumns": [
+            "id"
+          ]
+        },
+        {
+          "name": "poll_votes_customer_id_app_auth__user_id_fk",
+          "columns": [
+            "customer_id"
+          ],
+          "targetTable": "app_auth__user",
+          "targetColumns": [
+            "id"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "name": "poll_votes_customer_uq",
+          "unique": true,
+          "columns": [
+            "customer_id",
+            "product_id"
+          ]
+        },
+        {
+          "name": "poll_votes_product_idx",
+          "unique": false,
+          "columns": [
+            "product_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "preorders",
+      "columns": [
+        {
+          "name": "id",
+          "type": "text",
+          "nullable": false,
+          "primaryKey": true
+        },
+        {
+          "name": "product_id",
+          "type": "text",
+          "nullable": false,
+          "primaryKey": false
+        },
+        {
+          "name": "opens_at",
+          "type": "integer",
+          "nullable": false,
+          "primaryKey": false
+        },
+        {
+          "name": "closes_at",
+          "type": "integer",
+          "nullable": false,
+          "primaryKey": false
+        },
+        {
+          "name": "cuts_on",
+          "type": "text",
+          "nullable": false,
+          "primaryKey": false
+        },
+        {
+          "name": "sews_on",
+          "type": "text",
+          "nullable": false,
+          "primaryKey": false
+        },
+        {
+          "name": "ships_on",
+          "type": "text",
+          "nullable": false,
+          "primaryKey": false
+        },
+        {
+          "name": "step",
+          "type": "text",
+          "nullable": true,
+          "primaryKey": false
+        },
+        {
+          "name": "note",
+          "type": "text",
+          "nullable": false,
+          "primaryKey": false
+        },
+        {
+          "name": "customer_limit",
+          "type": "integer",
+          "nullable": true,
+          "primaryKey": false
+        },
+        {
+          "name": "total_limit",
+          "type": "integer",
+          "nullable": true,
+          "primaryKey": false
+        },
+        {
+          "name": "created_at",
+          "type": "integer",
+          "nullable": false,
+          "primaryKey": false
+        },
+        {
+          "name": "updated_at",
+          "type": "integer",
+          "nullable": false,
+          "primaryKey": false
+        },
+        {
+          "name": "deleted_at",
+          "type": "integer",
+          "nullable": true,
+          "primaryKey": false
+        }
+      ],
+      "foreignKeys": [
+        {
+          "name": "preorders_product_id_products_id_fk",
+          "columns": [
+            "product_id"
+          ],
+          "targetTable": "products",
+          "targetColumns": [
+            "id"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "name": "preorders_product_idx",
+          "unique": false,
+          "columns": [
+            "product_id",
+            "deleted_at",
+            "closes_at"
+          ]
+        },
+        {
+          "name": "preorders_period_idx",
+          "unique": false,
+          "columns": [
+            "deleted_at",
+            "closes_at",
+            "opens_at"
           ]
         }
       ]
@@ -2292,8 +2657,8 @@
       ],
       "indexes": [
         {
-          "name": "shipments_order_uq",
-          "unique": true,
+          "name": "shipments_order_idx",
+          "unique": false,
           "columns": [
             "order_id"
           ]
@@ -2566,6 +2931,11 @@
       "intercepted": false
     },
     {
+      "file": "src/app/(app)/(top-level)/about/page.tsx",
+      "path": "/about",
+      "intercepted": false
+    },
+    {
       "file": "src/app/(app)/(top-level)/account/page.tsx",
       "path": "/account",
       "intercepted": false
@@ -2651,6 +3021,11 @@
       "intercepted": false
     },
     {
+      "file": "src/app/(app)/(top-level)/looks/page.tsx",
+      "path": "/looks",
+      "intercepted": false
+    },
+    {
       "file": "src/app/offline/page.tsx",
       "path": "/offline",
       "intercepted": false
@@ -2668,6 +3043,11 @@
     {
       "file": "src/app/(app)/(entry)/signup/page.tsx",
       "path": "/signup",
+      "intercepted": false
+    },
+    {
+      "file": "src/app/(app)/(top-level)/vote/page.tsx",
+      "path": "/vote",
       "intercepted": false
     }
   ]

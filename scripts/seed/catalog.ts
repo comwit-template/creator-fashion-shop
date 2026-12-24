@@ -15,16 +15,27 @@ export function samplePhotos(): Record<string, string> {
     ...products.flatMap(({ images, detail }) => [
       ...images,
       ...detail.scenes.map((scene) => scene.image),
+      ...(detail.memo.image ? [detail.memo.image] : []),
+      ...(detail.poll?.choices ?? []).map((choice) => choice.image),
     ]),
     ...categories.flatMap((category) => category.image ?? []),
-    ...home.banners.map((banner) => banner.image),
+    ...home.banners.flatMap(({ image, phoneImage }) => [
+      image,
+      ...(phoneImage ? [phoneImage] : []),
+    ]),
+    ...[
+      home.creator?.image,
+      home.creator?.phoneImage,
+      home.creator?.second,
+    ].flatMap((image) => image ?? []),
     ...home.collections.flatMap((section) => section.image ?? []),
   ];
   return Object.fromEntries(images.map(({ url }) => [url, "public" + url]));
 }
 
 /**
- * 견본 카테고리·상품·상세페이지·재고·홈 진열을 DB 로 옮긴다. 중간에 멈춰도 다시 실행하면 없는 것만 채운다.
+ * 견본 카테고리·상품·상세페이지·예약 일정·투표·재고·날짜별 옷·홈 진열을 DB 로 옮긴다. 견본 일정은 옮기는 날을 기준으로 실제 날짜가 된다.
+ * 중간에 멈춰도 다시 실행하면 없는 것만 채운다.
  * 이미 있는 카테고리와 상품, 저장한 홈 진열은 덮지 않는다.
  */
 export async function seedCatalog(photos: Record<string, ImageAsset>) {
@@ -68,6 +79,23 @@ export async function seedCatalog(photos: Record<string, ImageAsset>) {
           images: product.images.map(uploaded),
           detail: {
             ...detail,
+            memo: {
+              ...detail.memo,
+              ...(detail.memo.image
+                ? { image: uploaded(detail.memo.image) }
+                : {}),
+            },
+            ...(detail.poll
+              ? {
+                  poll: {
+                    ...detail.poll,
+                    choices: detail.poll.choices.map((choice) => ({
+                      ...choice,
+                      image: uploaded(choice.image),
+                    })),
+                  },
+                }
+              : {}),
             scenes: detail.scenes.map((scene) => ({
               ...scene,
               image: uploaded(scene.image),
@@ -77,6 +105,9 @@ export async function seedCatalog(photos: Record<string, ImageAsset>) {
               ...(image ? { image: photos[image].url } : {}),
             })),
           },
+          rounds: product.rounds.map(
+            ({ id: _id, soldOut: _soldOut, ...round }) => round,
+          ),
           skus: product.skus.map(({ code, options, price }) => ({
             code,
             options,
@@ -111,25 +142,35 @@ export async function seedCatalog(photos: Record<string, ImageAsset>) {
   const homeKept = Boolean(await storefrontRepository.find());
   if (!homeKept)
     await storefrontRepository.save({
-      banners: home.banners.map((banner) => ({
+      banners: home.banners.map(({ products: worn, ...banner }) => ({
         ...banner,
+        productIds: worn.flatMap(({ id }) => productIds.get(id) ?? []),
         image: uploaded(banner.image),
-        // 견본 주소의 카테고리와 상품은 slug 이므로 저장된 id 로 바꾼다.
-        href: banner.href
-          .replace(
-            /(?<=\?category=).+$/,
-            (slug) => categoryIds.get(slug) ?? slug,
-          )
-          .replace(
-            /(?<=^\/products\/).+$/,
-            (slug) => productIds.get(slug) ?? slug,
-          ),
+        ...(banner.phoneImage
+          ? { phoneImage: uploaded(banner.phoneImage) }
+          : {}),
       })),
       collections: home.collections.map(({ title, image, products }) => ({
         title,
         ...(image ? { image: uploaded(image) } : {}),
         productIds: products.flatMap((p) => productIds.get(p.slug) ?? []),
       })),
+      ...(home.creator
+        ? {
+            creator: {
+              ...home.creator,
+              ...(home.creator.image
+                ? { image: uploaded(home.creator.image) }
+                : {}),
+              ...(home.creator.phoneImage
+                ? { phoneImage: uploaded(home.creator.phoneImage) }
+                : {}),
+              ...(home.creator.second
+                ? { second: uploaded(home.creator.second) }
+                : {}),
+            },
+          }
+        : {}),
     });
   return { added, homeKept };
 }
