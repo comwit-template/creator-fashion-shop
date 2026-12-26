@@ -301,7 +301,7 @@ form [class*="h-10"] {
 .sm-mirror-worn {
   position: absolute;
   z-index: 2;
-  top: calc(var(--photo) * 0.17);
+  top: calc(var(--photo) * 0.14);
   right: var(--edge);
   display: grid;
   width: 23vw;
@@ -311,6 +311,23 @@ form [class*="h-10"] {
 @keyframes sm-fade {
   from {
     opacity: 0;
+  }
+}
+.sm-mirror-worn h2 small {
+  display: none;
+}
+.sm-mirror-worn h2 {
+  margin-bottom: 10px;
+  font-size: 17px;
+  font-weight: 600;
+}
+@media (min-width: 1101px) {
+  .sm-mirror-worn .sm-worn span {
+    font-size: 17px;
+    font-weight: 500;
+  }
+  .sm-mirror-worn .sm-worn small {
+    font-size: 16px;
   }
 }
 .sm-worn a {
@@ -742,6 +759,13 @@ form [class*="h-10"] {
   gap: 64px 72px;
   line-height: 1.95;
 }
+.sm-about-outline {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  max-height: 720px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+}
 .sm-about > picture img {
   display: block;
   width: 100%;
@@ -877,6 +901,13 @@ form [class*="h-10"] {
   margin-top: 6px;
   font-size: 18px;
 }
+.sm-size-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .shop-description {
   margin-top: 16px;
   line-height: 1.85;
@@ -979,6 +1010,10 @@ form [class*="h-10"] {
 }
 .shop-purchase-actions > * {
   flex: 1;
+  padding-inline: 8px;
+}
+.shop-purchase-actions > :last-child {
+  flex: 1.45;
 }
 .sm-delivery {
   font-size: 14px;
@@ -1439,7 +1474,12 @@ section.sm-delivery {
   .sm-mirror-photo {
     position: relative;
     aspect-ratio: 4 / 5;
+    width: 100%;
+    max-height: max(109vw, calc(100svh - 400px));
     background: #dcd6d3;
+  }
+  .sm-mirror-photo img {
+    object-position: 50% 58%;
   }
   .sm-mirror-photo:has([data-from]) picture[data-on] {
     animation-name: sm-wipe-phone;
@@ -1485,6 +1525,20 @@ section.sm-delivery {
     width: auto;
     max-width: none;
     padding: 0 12px;
+  }
+  .sm-mirror-worn h2 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 6px;
+    font-size: 15px;
+  }
+  .sm-mirror-worn h2 small {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--ink-soft);
   }
   .sm-mirror-worn .sm-worn {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1562,12 +1616,12 @@ section.sm-delivery {
     object-position: 50% 40%;
   }
   .sm-vote-body {
-    gap: 20px;
+    gap: 16px;
     max-width: none;
-    padding: 28px 20px 32px;
+    padding: 20px 16px 32px;
   }
   .sm-vote-body :is(h1, h2) {
-    font-size: 27px;
+    font-size: clamp(22px, 6.4vw, 26px);
   }
   .sm-vote-body > p {
     margin-top: -10px;
@@ -1580,8 +1634,11 @@ section.sm-delivery {
     gap: 6px;
   }
   .sm-vote fieldset button {
-    padding-inline: 11px 12px;
+    padding-inline: 9px;
     font-size: 14px;
+  }
+  .sm-vote-picks {
+    gap: 10px;
   }
   .sm-vote-action {
     display: grid;
@@ -1648,6 +1705,11 @@ section.sm-delivery {
   .sm-about-rest {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
+  }
+  .sm-about-outline {
+    width: min(100%, 24svh);
+    aspect-ratio: 4 / 5;
+    justify-self: center;
   }
   .sm-about > picture img {
     width: calc(100% + 40px);
@@ -1772,6 +1834,7 @@ section.sm-delivery {
   }
   .sm-mirror-photo {
     aspect-ratio: 3 / 5;
+    max-height: none;
   }
   .sm-mirror-photo img {
     object-position: 58% 50%;
@@ -1795,6 +1858,9 @@ section.sm-delivery {
     grid-column: 2;
     align-content: center;
     padding: 0 12px 0 0;
+  }
+  .sm-mirror-worn h2 small {
+    display: none;
   }
   .sm-mirror-worn .sm-worn {
     grid-template-columns: minmax(0, 1fr);

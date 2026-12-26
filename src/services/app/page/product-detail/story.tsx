@@ -15,7 +15,7 @@ export function Story({ detail }: { detail: ProductView["detail"] }) {
   return (
     <div className="shop-story">
       {memo.text && (
-        <section className="sm-memo" aria-label="입어 보고 쓴 이야기">
+        <section className="sm-memo" aria-label="상품 참고사항">
           {memo.image && (
             <img
               src={memo.image.url}
@@ -45,7 +45,7 @@ export function Story({ detail }: { detail: ProductView["detail"] }) {
         </section>
       ))}
       {table.rows.length > 0 && (
-        <section>
+        <section id="size-table" className="scroll-mt-16">
           {table.title && <h2>{table.title}</h2>}
           <div className="overflow-x-auto">
             <table>

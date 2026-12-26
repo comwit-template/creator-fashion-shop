@@ -207,15 +207,15 @@ export const adminText = {
 export const storefrontText = {
   allCategories: "전체",
   allProducts: "옷",
-  readyOnly: "바로 보내는 것만",
+  readyOnly: "바로 발송 상품만",
   categories: "상품 카테고리",
   searchProducts: "상품 검색",
   search: "검색",
-  banners: "날짜별 옷",
+  banners: "날짜별 코디",
   pages: {
     home: "홈",
     products: "옷",
-    looks: "날짜별 옷",
+    looks: "날짜별 코디",
     vote: "다음 옷 투표",
     about: "소개",
     "product-detail": "상품 상세",
@@ -228,5 +228,5 @@ export const storefrontText = {
     orders: "주문 내역",
     "order-detail": "주문 상세",
   },
-  empty: "여기에 맞는 상품이 없어요.",
+  empty: "조건에 맞는 상품이 없습니다.",
 } as const;

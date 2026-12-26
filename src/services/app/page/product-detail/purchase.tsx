@@ -69,14 +69,14 @@ export function Purchase({
     : 1;
   const blocked =
     !sku || !sku.active || cart.busy || quantity < 1 || quantity > max;
-  const buy = sale.round ? "예약하기" : "구매하기";
+  const buy = "담고 장바구니 보기";
   const samePrice = new Set(skus.map((item) => item.price)).size === 1;
 
   // 투표하는 동안에는 담는 단추 대신 투표로 보낸다.
   if (vote === "voting") {
     const link = (
       <Button asChild size="lg">
-        <Link href="/vote">색과 길이 투표하기</Link>
+        <Link href="/vote">색상·길이 투표하기</Link>
       </Button>
     );
     return mobile ? (
@@ -165,7 +165,7 @@ export function Purchase({
       {cart.error && <Alert tone="destructive">{cart.error}</Alert>}
       {added && (
         <p role="status" className="sm-added">
-          장바구니에 담았어요. <Link href="/cart">장바구니 보기</Link>
+          장바구니에 담았습니다. <Link href="/cart">장바구니 보기</Link>
         </p>
       )}
       {!me ? (
@@ -180,7 +180,7 @@ export function Purchase({
             disabled={blocked}
             onClick={() => void submit(false)}
           >
-            장바구니
+            담기
           </Button>
           <Button
             size="lg"
@@ -199,14 +199,14 @@ export function Purchase({
         <span>
           {added ? (
             <Link href="/cart" role="status">
-              담았어요. 장바구니 보기
+              장바구니 보기
             </Link>
           ) : (
             saleLabel(sale, now) || product.priceLabel
           )}
         </span>
         <Button size="lg" disabled={!inStock} onClick={() => setOpen(true)}>
-          {!inStock ? "품절" : only ? buy : "옵션 선택"}
+          {!inStock ? "품절" : only ? "수량 선택" : "옵션 선택"}
         </Button>
       </div>
       <BottomSheet open={open} onOpenChange={setOpen}>

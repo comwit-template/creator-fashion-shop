@@ -17,6 +17,7 @@ vi.mock("@/services/app/state/user", () => ({
 vi.mock("@/services/app/state/votes", () => ({
   useVotes: (select: (state: unknown) => unknown) => select({}),
 }));
+import { ArtistPhoto } from "@/services/app/_components/artist-photo";
 import { HomeContent } from "@/services/app/page/home/content";
 
 const empty = (): StorefrontView => ({
@@ -87,4 +88,18 @@ it("진열을 만들지 않았으면 바로 보내는 상품을 거울 아래에
   const { latest } = sampleData.home;
   state.home = { ...empty(), latest };
   expect(names(render(), latest)[0]).toBeGreaterThan(0);
+});
+
+it("소개 사진을 등록하고 제거해도 사진 자리를 남긴다", () => {
+  const creator = sampleData.home.creator!;
+  const photo = (value: typeof creator) =>
+    renderToStaticMarkup(createElement(ArtistPhoto, { creator: value }));
+  const blank = { ...creator, image: undefined, phoneImage: undefined };
+  expect(photo(blank)).toContain('class="sm-about-outline" aria-hidden="true"');
+  expect(photo(creator)).toContain(creator.image!.url);
+  expect(photo(creator)).toContain(creator.phoneImage!.url);
+  expect(photo({ ...creator, image: undefined })).toContain(
+    creator.phoneImage!.url,
+  );
+  expect(photo(blank)).not.toContain("<img");
 });

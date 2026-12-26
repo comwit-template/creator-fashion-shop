@@ -12,7 +12,7 @@ import { useNow } from "@/services/app/_components/use-now";
 import { VotePanel } from "@/services/app/_components/vote-panel";
 import { useCatalog } from "@/services/app/state/catalog";
 
-/** 다음 옷 투표와, 투표로 정해 만들고 있는 옷. */
+/** 다음 옷 투표와 예약 주문, 제작 일정. */
 export default function Vote() {
   return (
     <AppScreen>
@@ -48,7 +48,7 @@ function Board() {
           <EmptyState title="지금은 열려 있는 투표가 없어요." />
         </div>
       )}
-      <Making products={making} now={now} title="만들고 있는 옷" />
+      <Making products={making} now={now} title="예약 주문과 제작 일정" />
     </>
   );
 }
@@ -109,7 +109,7 @@ export function Making({
               <div className="sm-row-action">
                 {canBuy(sale) ? (
                   <Button asChild size="lg">
-                    <Link href={`/products/${product.id}`}>예약하기</Link>
+                    <Link href={`/products/${product.id}`}>예약 상품 보기</Link>
                   </Button>
                 ) : (
                   <AlertButton product={product} />

@@ -22,7 +22,7 @@ export function Mirror({ looks }: { looks: Look[] }) {
       setShown({ index: next, from: index });
   };
   return (
-    <section className="sm-mirror" aria-label="날짜별 옷">
+    <section className="sm-mirror" aria-label="날짜별 코디">
       <div
         className="sm-mirror-photo"
         data-back={from > index || undefined}
@@ -120,9 +120,12 @@ export function Mirror({ looks }: { looks: Look[] }) {
         </Button>
       </nav>
       <div className="sm-mirror-worn" key={index}>
+        {look.products.length > 0 && (
+          <h2>이날 입은 옷{look.text && <small>{look.text}</small>}</h2>
+        )}
         <WornList products={look.products.slice(0, 3)} />
         <Link href="/looks" className="sm-more">
-          지난 옷 모두 보기
+          날짜별 코디 전체 보기
         </Link>
       </div>
     </section>

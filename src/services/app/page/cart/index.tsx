@@ -66,7 +66,7 @@ function CartItems({ userId }: { userId: string }) {
   if (!cart.items.length)
     return (
       <div className="shop-empty">
-        <p>아직 담은 상품이 없어요.</p>
+        <p>장바구니가 비어 있습니다.</p>
         <Button asChild size="lg">
           <Link href="/products">상품 보기</Link>
         </Button>
@@ -119,11 +119,11 @@ function CartItems({ userId }: { userId: string }) {
         </div>
         {state.busy || !ready ? (
           <Button size="lg" disabled>
-            주문하기
+            주문서 보기
           </Button>
         ) : (
           <Button asChild size="lg">
-            <Link href="/checkout">주문하기</Link>
+            <Link href="/checkout">주문서 보기</Link>
           </Button>
         )}
       </div>
@@ -165,13 +165,13 @@ function CartLine({
         </p>
         {!canBuy(sale) ? (
           <p className="sm-blocked">
-            {saleLabel(sale, now)}. 빼면 주문할 수 있어요.
+            {saleLabel(sale, now)}. 주문하려면 이 상품을 빼 주세요.
           </p>
         ) : !item.purchasable ? (
           <p className="sm-blocked">
             {item.limit > 0
-              ? `${item.limit}개까지 살 수 있어요.`
-              : "지금 살 수 없는 상품이에요. 빼면 주문할 수 있어요."}
+              ? `${item.limit}개까지 주문할 수 있습니다.`
+              : "지금은 구매할 수 없습니다. 주문하려면 이 상품을 빼 주세요."}
           </p>
         ) : (
           sale.round && <p>{saleLabel(sale, now)}</p>

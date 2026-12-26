@@ -91,7 +91,7 @@ export const ManagedBanners: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const region = within(
-      await canvas.findByRole("region", { name: "날짜별 옷" }),
+      await canvas.findByRole("region", { name: "날짜별 코디" }),
     );
     await expect(region.queryByAltText("비공개 배너")).toBeNull();
     await expect(region.getByRole("img", { name: "첫 배너" })).toBeVisible();

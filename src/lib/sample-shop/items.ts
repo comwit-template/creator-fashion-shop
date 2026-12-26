@@ -124,13 +124,13 @@ export const items: SampleItem[] = [
     category: "top",
     price: 68000,
     description:
-      "빳빳한 면 포플린으로 만든 넉넉한 셔츠예요. 앞만 넣어 입어도 뒤가 엉덩이를 덮어요.",
+      "탄탄한 면 포플린 셔츠입니다. 품이 넉넉하고 뒷자락이 엉덩이를 덮어 앞만 넣어 입기 좋습니다.",
     images: ["blue-shirt.webp", "blue-shirt-worn.webp"],
     options: size(["S", "M", "L"]),
     memo: {
       image: "blue-shirt-cloth.webp",
-      title: "이번 주에 두 번 입었어요",
-      text: "처음에는 바지에 반만 넣고, 며칠 뒤에는 긴 스커트에 다 넣어 입었어요. 다리지 않고 털어서 널어도 괜찮았어요.",
+      title: "어깨와 가슴 너비",
+      text: "M 기준 어깨 52cm, 가슴 단면 59cm입니다. 평소 입는 셔츠를 평평하게 놓고 두 곳의 너비를 비교해 보세요.",
     },
     facts: [
       ["소재", "면 100%"],
@@ -149,12 +149,12 @@ export const items: SampleItem[] = [
     category: "bottom",
     price: 72000,
     description:
-      "앞주름 하나로 떨어지는 통 넓은 바지예요. 로퍼를 신으면 밑단이 발등을 살짝 덮어요.",
+      "앞주름이 하나 있는 와이드 팬츠입니다. M 기준 총장 105cm로, 로퍼를 신으면 밑단이 발등을 살짝 덮습니다.",
     images: ["cream-trousers.webp", "cream-trousers-worn.webp"],
     options: size(["S", "M", "L"]),
     facts: [
       ["소재", "면 100%"],
-      ["비침", "밝은 색 속옷을 입으면 비치지 않아요."],
+      ["비침", "밝은색 속옷 착용 시 비침 없음"],
       ["모델", "키 165cm, M 착용"],
     ],
     table: bottomTable([
@@ -169,14 +169,14 @@ export const items: SampleItem[] = [
     category: "shoes-bag",
     price: 118000,
     description:
-      "장식이 없는 밤색 가죽 로퍼예요. 굽은 2cm이고 앞코가 둥글어요.",
-    sponsor: "파는 곳에서 로퍼 한 켤레를 받았어요.",
+      "둥근 앞코에 굽 높이는 2cm입니다. 소가죽 갑피에 고무 밑창을 댔습니다.",
+    sponsor: "판매처에서 로퍼 한 켤레를 제공받았습니다.",
     images: ["penny-loafers.webp", "penny-loafers-worn.webp"],
     options: size(["230", "235", "240", "245", "250"]),
     soldOut: ["230"],
     memo: {
-      title: "발볼이 조금 좁아요",
-      text: "저는 평소 235를 신고 이것도 235예요. 처음 이틀은 새끼발가락 쪽이 뻑뻑했어요. 발볼이 넓으면 한 치수 크게 고르는 편이 나아요.",
+      title: "발볼이 좁은 편입니다",
+      text: "발볼이 넓다면 평소보다 한 치수 큰 사이즈를 권합니다.",
     },
     facts: [
       ["소재", "겉 소가죽, 밑창 고무"],
@@ -189,13 +189,13 @@ export const items: SampleItem[] = [
     category: "top",
     price: 79000,
     description:
-      "단추를 다 잠가 티셔츠 없이 입는 얇은 브이넥 가디건이에요. 거울 앞 바닥 타일과 같은 색이에요.",
+      "목이 깊게 파이지 않은 얇은 브이넥 가디건입니다. 단추를 모두 잠그면 한 장으로 입을 수 있습니다.",
     images: ["brick-cardigan.webp", "brick-cardigan-worn.webp"],
     options: size(["FREE"]),
     memo: {
       image: "brick-cardigan-cloth.webp",
-      title: "한 장으로 입어요",
-      text: "목이 깊지 않아서 안에 아무것도 입지 않아도 편했어요. 까끌한 느낌은 거의 없는데 피부가 예민하면 얇은 민소매를 받쳐 주세요.",
+      title: "얇은 울 니트",
+      text: "울 100% 원단입니다. 피부가 민감하다면 얇은 민소매를 받쳐 입는 편이 좋습니다.",
     },
     facts: [
       ["소재", "울 100%"],
@@ -210,13 +210,13 @@ export const items: SampleItem[] = [
     category: "bottom",
     price: 78000,
     description:
-      "물을 빼지 않은 짙은 청바지예요. 일자로 떨어지고 한 번 접으면 안쪽 색이 보여요.",
+      "워싱하지 않은 진청 데님입니다. 신축성 없는 면 원단에 무릎 아래로 통이 일정한 일자 핏입니다.",
     images: ["indigo-jeans.webp", "indigo-jeans-worn.webp"],
     options: size(["25", "26", "27", "28", "29"]),
     memo: {
       image: "indigo-jeans-cloth.webp",
-      title: "처음엔 뻣뻣해요",
-      text: "세 번쯤 입으니 무릎이 편해졌어요. 물이 묻어날 수 있으니 처음 몇 번은 밝은 가방과 함께 들지 마세요.",
+      title: "이염에 주의해 주세요",
+      text: "처음 몇 번은 진한 염료가 묻어날 수 있습니다. 밝은 가방과의 마찰을 피하고 뒤집어서 찬물에 단독 세탁해 주세요.",
     },
     facts: [
       ["소재", "면 100%, 늘어나지 않는 원단"],
@@ -237,7 +237,7 @@ export const items: SampleItem[] = [
     category: "shoes-bag",
     price: 84000,
     description:
-      "거울 테두리를 닮은 은색 가죽 플랫슈즈예요. 접어서 가방에 넣을 만큼 부드러워요.",
+      "굽이 1cm인 양가죽 플랫슈즈입니다. 가방에 접어 넣을 수 있을 만큼 부드럽습니다.",
     images: ["silver-flats.webp", "silver-flats-worn.webp"],
     options: size(["225", "230", "235", "240", "245"]),
     facts: [
@@ -251,13 +251,13 @@ export const items: SampleItem[] = [
     category: "outer",
     price: 189000,
     description:
-      "허벅지 중간까지 오는 홑여밈 코트예요. 어깨 심이 얇아서 티셔츠 위에 바로 걸쳐도 부해 보이지 않아요.",
+      "허벅지 중간까지 오는 싱글 코트입니다. 어깨에는 얇은 심을 넣고 옷 전체에 안감을 댔습니다.",
     images: ["grey-coat.webp", "grey-coat-worn.webp"],
     options: size(["S", "M"]),
     memo: {
       image: "grey-coat-cloth.webp",
-      title: "주머니가 깊어요",
-      text: "휴대폰과 장갑을 같이 넣어도 앞이 처지지 않았어요. 한겨울에는 안에 두꺼운 니트를 한 장 더 입었어요.",
+      title: "깊은 주머니",
+      text: "휴대폰과 장갑을 함께 넣을 수 있는 깊이입니다.",
     },
     facts: [
       ["소재", "울 90%, 나일론 10%"],
@@ -275,7 +275,7 @@ export const items: SampleItem[] = [
     category: "top",
     price: 32000,
     description:
-      "속이 비치지 않게 도톰한 면으로 만든 반팔 티셔츠예요. 목이 늘어나지 않게 두 줄로 박았어요.",
+      "비침을 줄이려고 도톰한 면을 썼습니다. 목둘레는 늘어짐을 줄이도록 두 줄로 박았습니다.",
     images: ["white-tee.webp", "white-tee-worn.webp"],
     options: size(["S", "M", "L"]),
     facts: [
@@ -295,7 +295,7 @@ export const items: SampleItem[] = [
     category: "top",
     price: 38000,
     description:
-      "가는 남색 줄이 고르게 들어간 보트넥 긴팔이에요. 바지에 넣어 입기 좋은 길이예요.",
+      "가느다란 남색 줄무늬가 있는 보트넥 티셔츠입니다. 총장은 S 58cm, M 60cm로 바지 안에 넣어 입기 좋습니다.",
     images: ["stripe-tee.webp", "stripe-tee-worn.webp"],
     options: size(["S", "M"]),
     facts: [
@@ -314,7 +314,7 @@ export const items: SampleItem[] = [
     category: "shoes-bag",
     price: 98000,
     description:
-      "끈 하나로 메는 검정 가죽 가방이에요. 작은 책과 지갑, 물병 하나가 들어가요.",
+      "작은 책과 지갑, 물병을 함께 담을 수 있는 소가죽 버킷백입니다. 어깨끈 길이는 78cm입니다.",
     images: ["bucket-bag.webp", "bucket-bag-worn.webp"],
     facts: [
       ["소재", "겉 소가죽, 안 면"],
@@ -328,13 +328,13 @@ export const items: SampleItem[] = [
     category: "outer",
     price: 168000,
     description:
-      "허리에서 끝나는 짧은 재킷이에요. 품이 넉넉해서 티셔츠 한 장 위에 열고 입기 좋아요.",
+      "총장 56cm로 허리까지 오는 스웨이드 재킷입니다. 품이 넉넉해 티셔츠 위에 걸치기 좋습니다.",
     images: ["suede-jacket.webp", "suede-jacket-worn.webp"],
     options: size(["FREE"]),
     memo: {
       image: "suede-jacket-cloth.webp",
-      title: "비 오는 날은 쉬게 해요",
-      text: "물이 닿으면 얼룩이 남아요. 저는 입고 나서 솔로 한 방향으로 쓸어 두고 비 오는 날에는 입지 않아요.",
+      title: "스웨이드 관리",
+      text: "물이 닿으면 얼룩이 남을 수 있습니다. 비를 피하고 착용 후에는 솔로 한 방향으로 가볍게 쓸어 주세요.",
     },
     facts: [
       ["소재", "겉 돈피 스웨이드, 안 면"],
@@ -349,14 +349,14 @@ export const items: SampleItem[] = [
     category: "made",
     price: 74000,
     description:
-      "발목까지 곧게 내려오는 울 스커트예요. 지난 투표에서 고른 색과 길이로 만들어요.",
+      "발목까지 일자로 내려오는 울 스커트입니다. 안감과 뒤트임이 있고 총장은 S 88cm, M 89cm입니다.",
     images: ["wool-skirt.webp", "wool-skirt-worn.webp"],
     options: size(["S", "M"]),
     rounds: [{ days: [-6, 8, 11, 17, 24], limit: 2 }],
     memo: {
       image: "wool-skirt-cloth.webp",
-      title: "주문받은 만큼만 재단해요",
-      text: "첫 견본을 입고 계단을 오르내려 봤는데 뒤트임이 짧아서 5cm 늘렸어요. 사진 속 스커트가 고친 견본이에요.",
+      title: "예약 수량만큼 재단합니다",
+      text: "허리 단면은 S 33cm, M 35cm입니다. 평소 입는 스커트의 허리와 엉덩이 단면을 함께 비교해 보세요.",
     },
     facts: [
       ["소재", "울 100%, 안감 있음"],
@@ -374,7 +374,7 @@ export const items: SampleItem[] = [
     category: "made",
     price: 96000,
     description:
-      "오후 셔츠와 같은 포플린으로 만드는 원피스예요. 허리끈은 풀어서 입어도 돼요.",
+      "오후 셔츠와 같은 면 포플린을 썼습니다. 허리끈을 묶어 허리선을 잡거나 풀어서 여유 있게 입을 수 있습니다.",
     images: ["dress-blue-long.webp", "shirt-dress-cloth.webp"],
     options: [
       { name: "색", values: ["연파랑", "벽돌", "아이보리"] },
@@ -387,8 +387,8 @@ export const items: SampleItem[] = [
       { value: "아이보리", color: "#efe8da" },
     ],
     poll: {
-      title: "다음에는 셔츠 원피스를 만들어요",
-      text: "색과 길이를 골라 주세요. 가장 많이 뽑힌 한 벌만 만들어요.",
+      title: "셔츠 원피스, 어떤 조합이 좋을까요?",
+      text: "가장 많은 표를 받은 색상과 길이 조합만 예약 판매합니다.",
       closes: 10,
       choices: [
         { color: "연파랑", length: "발목", image: "dress-blue-long.webp" },
@@ -428,7 +428,7 @@ export const looks: {
     image: "mirror-0.webp",
     phone: "mirror-0-phone.webp",
     alt: "거울 앞에서 연파랑 셔츠와 크림색 와이드 팬츠를 입고 찍은 사진",
-    text: "셔츠는 앞만 넣었어요.",
+    text: "오후 셔츠 M · 와이드 팬츠 M",
     items: ["blue-shirt", "cream-trousers", "penny-loafers"],
   },
   {
@@ -436,7 +436,7 @@ export const looks: {
     image: "mirror-1.webp",
     phone: "mirror-1-phone.webp",
     alt: "거울 앞에서 벽돌색 가디건과 진청 데님을 입고 찍은 사진",
-    text: "바닥 타일이랑 같은 색이에요.",
+    text: "가디건 FREE · 데님 26",
     items: ["brick-cardigan", "indigo-jeans", "silver-flats"],
   },
   {
@@ -444,7 +444,7 @@ export const looks: {
     image: "mirror-2.webp",
     phone: "mirror-2-phone.webp",
     alt: "거울 앞에서 회색 하프 코트와 먹색 긴 스커트를 입고 찍은 사진",
-    text: "코트 안에는 티셔츠 한 장이에요.",
+    text: "하프 코트 S · 스커트 S",
     items: ["grey-coat", "white-tee", "wool-skirt"],
   },
   {
@@ -452,7 +452,7 @@ export const looks: {
     image: "mirror-3.webp",
     phone: "mirror-3-phone.webp",
     alt: "거울 앞에서 줄무늬 긴팔과 크림색 와이드 팬츠를 입고 검정 가방을 멘 사진",
-    text: "가방만 까맣게 골랐어요.",
+    text: "줄무늬 긴팔 S · 와이드 팬츠 M",
     items: ["stripe-tee", "cream-trousers", "bucket-bag"],
   },
   {
@@ -460,7 +460,7 @@ export const looks: {
     image: "mirror-4.webp",
     phone: "mirror-4-phone.webp",
     alt: "거울 앞에서 밤색 스웨이드 재킷과 진청 데님을 입고 찍은 사진",
-    text: "비가 안 와서 꺼냈어요.",
+    text: "스웨이드 재킷 FREE · 데님 26",
     items: ["suede-jacket", "white-tee", "indigo-jeans"],
   },
   {
@@ -468,14 +468,14 @@ export const looks: {
     image: "mirror-5.webp",
     phone: "mirror-5-phone.webp",
     alt: "거울 앞에서 연파랑 셔츠를 먹색 긴 스커트에 넣어 입고 찍은 사진",
-    text: "같은 셔츠를 다 넣어 입었어요.",
+    text: "오후 셔츠 M · 스커트 S",
     items: ["blue-shirt", "wool-skirt", "silver-flats"],
   },
 ];
 
 export const sections: { title: string; image?: string; items: string[] }[] = [
   {
-    title: "거울에 나온 옷",
+    title: "코디에 나온 상품",
     items: [
       "blue-shirt",
       "cream-trousers",
@@ -493,19 +493,15 @@ export const sections: { title: string; image?: string; items: string[] }[] = [
   },
 ];
 
-/** 운영하는 사람 소개. 실제 사람이 아니다. */
+/** 소개 화면. 채널 주소를 등록하면 소개글 아래에 링크가 나온다. */
 export const creator = {
-  name: "윤",
-  headline: "매일 같은 거울 앞에 서요.",
-  text: "입은 옷을 날짜로 남겨요. 방도 거울도 그대로라서 옷만 달라 보여요. 좋아 보이는 날도 있고 아닌 날도 있는데 지우지 않고 둬요.\n\n파는 옷은 제가 산 옷과 직접 만든 옷이에요. 받은 옷에는 협찬이라고 적고 무엇을 받았는지도 같이 써요.\n\n가끔 옷을 만들어요. 무슨 색으로 할지 혼자 정하면 늘 파란색이라, 이제는 투표로 정해요. 뽑힌 한 벌만 주문받은 만큼 재단해요.",
+  name: "Same Mirror",
+  headline: "같은 거울, 다른 코디",
+  text: "오후 셔츠를 크림 팬츠에 앞만 넣어 입은 날과 긴 스커트에 모두 넣어 입은 날을 비교해 보세요. 매번 같은 자리에서 찍은 사진에 착용 사이즈와 상품 가격을 함께 적었습니다.\n\n직접 만드는 옷은 색상과 길이를 투표로 정합니다. 가장 많은 표를 받은 조합만 예약 주문을 받고, 주문 수량에 맞춰 재단합니다.\n\n협찬받은 상품에는 ‘협찬’을 표시하고, 상품 상세에 제공받은 내용을 적습니다.",
   image: "room.webp",
   phone: "room-phone.webp",
   second: "pattern.webp",
-  links: [
-    { label: "Instagram", url: "https://www.instagram.com/" },
-    { label: "YouTube", url: "https://www.youtube.com/" },
-  ],
+  links: [],
 };
 
-export const detailNotice =
-  "견본 상품이에요. 사진, 소재, 치수, 값, 재고를 실제 상품으로 바꿔 주세요.";
+export const detailNotice = "";

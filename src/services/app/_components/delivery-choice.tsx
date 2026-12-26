@@ -11,7 +11,7 @@ import {
 import { RadioGroup, RadioGroupItem } from "@/lib/components/ui/radio-group";
 
 const day = (value: string | null) =>
-  value ? `${shortDay(value)} (${weekday(value)})` : "바로";
+  value ? `${shortDay(value)} (${weekday(value)})` : "바로 발송";
 
 /** 보내는 날이 다른 상품을 함께 담았을 때만 나온다. 한 번에 받을지, 준비되는 대로 나눠 받을지 고른다. */
 export function DeliveryChoice({
@@ -28,7 +28,7 @@ export function DeliveryChoice({
     [
       "together",
       "한 번에 받기",
-      `모두 모아 ${day(parcelsOf(cart.items, "together")[0].shipsOn)}에 보내요`,
+      `${day(parcelsOf(cart.items, "together")[0].shipsOn)} 일괄 발송 예정`,
     ],
     [
       "split",
@@ -40,7 +40,7 @@ export function DeliveryChoice({
   ];
   return (
     <section className="sm-delivery" aria-labelledby="delivery-title">
-      <h2 id="delivery-title">어떻게 받을까요?</h2>
+      <h2 id="delivery-title">배송 방법</h2>
       <RadioGroup
         value={cart.delivery}
         disabled={disabled}
@@ -67,4 +67,4 @@ export function DeliveryChoice({
 }
 /** 상자 이름. 예: '바로 보내요', '1.11 (월) 발송 예정' */
 export const parcelTitle = (shipsOn: string | null) =>
-  shipsOn ? `${day(shipsOn)} 발송 예정` : "바로 보내요";
+  shipsOn ? `발송 예정일 ${day(shipsOn)}` : "바로 발송";

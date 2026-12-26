@@ -64,21 +64,32 @@ export default function OrderDetail({ orderId }: { orderId: string }) {
           <dd>{order.shippingLabel}</dd>
         </div>
         <div data-total>
-          <dt>총 결제금액</dt>
+          <dt>
+            {order.status === "sample" ? "견본 주문 금액" : "총 결제금액"}
+          </dt>
           <dd>{order.totalLabel}</dd>
         </div>
         <div>
-          <dt>배송지</dt>
+          <dt>{order.status === "sample" ? "주문 저장" : "배송지"}</dt>
           <dd>
-            {order.address.address} {order.address.detail}
+            {order.status === "sample" ? (
+              "이 브라우저에만 저장"
+            ) : (
+              <>
+                {order.address.address} {order.address.detail}
+              </>
+            )}
           </dd>
         </div>
       </dl>
-      {cancelDay && cancelDay >= kstDay(new Date(now)) && (
-        <p className="sm-cancel">
-          예약 상품은 {longDay(cancelDay)}까지 연락 주시면 바로 취소돼요.
-        </p>
-      )}
+      {order.status !== "sample" &&
+        cancelDay &&
+        cancelDay >= kstDay(new Date(now)) && (
+          <p className="sm-cancel">
+            예약 상품은 {longDay(cancelDay)}까지 연락하시면 즉시 취소할 수
+            있습니다.
+          </p>
+        )}
       {state.error && <Alert tone="destructive">{state.error}</Alert>}
       {order.paymentStatus === "unpaid" && !over && (
         <Button
@@ -115,7 +126,12 @@ function Parcels({ order, now }: { order: OrderView; now: number }) {
     ).map(({ shipsOn, items }) => ({
       key: shipsOn ?? "ready",
       box: null,
-      title: parcelTitle(shipsOn),
+      title:
+        order.status === "sample"
+          ? shipsOn
+            ? "견본 " + parcelTitle(shipsOn)
+            : "바로 발송 상품"
+          : parcelTitle(shipsOn),
       items,
     })),
   ].filter(({ items }) => items.length);

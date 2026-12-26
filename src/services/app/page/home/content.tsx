@@ -33,7 +33,7 @@ export function HomeContent() {
         <VotePanel key={product.id} product={product} now={now} />
       ))}
       <Making
-        title="지금 예약받는 옷"
+        title="예약 주문과 제작 일정"
         now={now}
         products={home.preorders
           .filter((item) => !polls.includes(item))

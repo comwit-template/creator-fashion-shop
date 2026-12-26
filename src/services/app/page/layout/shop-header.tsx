@@ -19,7 +19,7 @@ export function ShopHeader() {
 }
 
 export const MENU = [
-  ["/looks", "날짜별 옷"],
+  ["/looks", "날짜별 코디"],
   ["/products", "옷"],
   ["/vote", "다음 옷 투표"],
   ["/about", "소개"],

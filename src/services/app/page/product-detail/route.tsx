@@ -1,6 +1,6 @@
 "use client";
 
-import { useParams } from "next/navigation";
+import { useParams, usePathname } from "next/navigation";
 import ProductDetail from "./index";
 
 /**
@@ -10,5 +10,9 @@ import ProductDetail from "./index";
  */
 export function ProductDetailRoute() {
   const { id } = useParams<{ id?: string }>();
-  return <ProductDetail productId={id} />;
+  // 전환 중 남아 있는 상품 화면이 주문 상세의 [id]로 상품을 조회하지 않게 한다.
+  const path = usePathname();
+  return (
+    <ProductDetail productId={path.startsWith("/products/") ? id : undefined} />
+  );
 }

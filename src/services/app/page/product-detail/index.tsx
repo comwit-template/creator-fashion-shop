@@ -105,6 +105,11 @@ export default function ProductDetail({
           </p>
         )}
         <p className="shop-price">{product.priceLabel}</p>
+        {product.detail.table.rows.length > 0 && (
+          <a href="#size-table" className="sm-size-link">
+            사이즈표 보기
+          </a>
+        )}
         <p className="shop-description">{product.description}</p>
         <Schedule product={product} now={now} />
         {!isMobile && purchase}

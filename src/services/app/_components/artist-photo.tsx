@@ -8,7 +8,8 @@ export function ArtistPhoto({
   creator: Creator;
   eager?: boolean;
 }) {
-  if (!image) return null;
+  const main = image ?? phoneImage;
+  if (!main) return <div className="sm-about-outline" aria-hidden="true" />;
   return (
     <picture>
       {phoneImage && (
@@ -20,9 +21,9 @@ export function ArtistPhoto({
         />
       )}
       <img
-        src={image.url}
-        width={image.width}
-        height={image.height}
+        src={main.url}
+        width={main.width}
+        height={main.height}
         alt={`${name || "가게"} 소개 사진`}
         loading={eager ? "eager" : "lazy"}
       />

@@ -9,7 +9,7 @@ const LINKS = [
   ["/account/orders", "주문 내역"],
   ["/cart", "장바구니"],
   ["/vote", "다음 옷 투표"],
-  ["/looks", "날짜별 옷"],
+  ["/looks", "날짜별 코디"],
   ["/about", "소개"],
 ];
 export default function Account() {
@@ -34,8 +34,7 @@ export default function Account() {
             </nav>
             {sampleShop ? (
               <p className="text-body-sm text-soft-foreground">
-                견본 상점이라 로그인 없이 볼 수 있어요. 주문은 이 브라우저에만
-                남아요.
+                이 브라우저에 저장한 최근 견본 주문 10건까지 조회할 수 있습니다.
               </p>
             ) : (
               <Button

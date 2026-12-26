@@ -8,7 +8,7 @@ import type { AppTab } from "@/lib/components/ui/tab-bar";
  */
 export const APP_TABS: readonly AppTab[] = [
   { href: "/", label: "홈", icon: House },
-  { href: "/looks", label: "날짜별", icon: CalendarDays },
+  { href: "/looks", label: "코디", icon: CalendarDays },
   { href: "/products", label: "옷", icon: Shirt },
   { href: "/vote", label: "투표", icon: Vote },
   { href: "/cart", label: "장바구니", icon: ShoppingBag },

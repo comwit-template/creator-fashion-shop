@@ -26,7 +26,7 @@ export function WornDays({ productId }: { productId: string }) {
                   alt=""
                   loading="lazy"
                 />
-                <span>{label?.label ?? "날짜별 옷 보기"}</span>
+                <span>{label?.label ?? "날짜별 코디 보기"}</span>
               </Link>
             </li>
           );

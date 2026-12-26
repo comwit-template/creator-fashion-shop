@@ -10,6 +10,7 @@ import {
   saleLabel,
   type CartView,
 } from "@/lib/commerce";
+import { sampleShop } from "@/lib/shop-mode";
 import { commerceText } from "@/lib/ui-text";
 import { parcelTitle } from "@/services/app/_components/delivery-choice";
 import { useNow } from "@/services/app/_components/use-now";
@@ -60,7 +61,7 @@ export function OrderLines({
       </div>
       {rounds.length > 0 && (
         <section className="sm-promise" aria-label="예약 상품 안내">
-          <h2>예약 상품은 이렇게 보내요</h2>
+          <h2>예약 주문 발송과 취소</h2>
           <dl>
             {[
               ...new Map(rounds.map((entry) => [entry.name, entry])).values(),
@@ -68,17 +69,18 @@ export function OrderLines({
               <div key={name}>
                 <dt>{name}</dt>
                 <dd>
-                  {longDay(round.shipsOn)}에 보낼 예정이에요.
+                  발송 예정일 {longDay(round.shipsOn)}
                   <br />
-                  {longDay(cancelUntil(round))}까지는 연락만 주시면 바로
-                  취소돼요.
+                  {longDay(cancelUntil(round))}까지 연락하시면 즉시 취소할 수
+                  있습니다.
                 </dd>
               </div>
             ))}
           </dl>
           <p>
-            그 뒤에는 받은 날부터 7일 안에 돌려보낼 수 있어요.
-            {deadline &&
+            이후에는 수령 후 7일 이내에 반품할 수 있습니다.
+            {!sampleShop &&
+              deadline &&
               ` 결제는 ${momentLabel(deadline, now)} 전에 마쳐 주세요.`}
           </p>
         </section>

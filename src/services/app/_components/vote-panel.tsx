@@ -106,7 +106,7 @@ export function VotePanel({
         ) : (
           <div className="sm-vote-picks">
             <fieldset>
-              <legend>색</legend>
+              <legend>색상</legend>
               {colors.map((color) => (
                 <Button
                   key={color}
@@ -149,7 +149,7 @@ export function VotePanel({
           {picked ? (
             <Button asChild size="lg">
               <Link href={`/products/${product.id}`}>
-                {canBuy(sale) ? "예약하기" : "상품 보기"}
+                {canBuy(sale) ? "예약 상품 보기" : "상품 보기"}
               </Link>
             </Button>
           ) : !me ? (
@@ -168,19 +168,21 @@ export function VotePanel({
               }
             >
               {voted
-                ? "투표했어요"
+                ? "투표 완료"
                 : `${shown.color} ${shown.length}에 투표하기`}
             </Button>
           )}
           <small role="status">
             {picked
               ? round && canBuy(sale)
-                ? `예약은 ${momentLabel(round.closesAt, now)}까지 받아요.`
+                ? `예약 주문 마감 ${momentLabel(round.closesAt, now)}`
                 : ""
               : voted
-                ? `${voted.color} ${voted.length}에 한 표 넣었어요.`
-                : "한 사람이 한 번 투표할 수 있어요."}
-            {!picked && sampleShop && " 견본이라 표는 이 브라우저에만 남아요."}
+                ? `${voted.color} ${voted.length}에 투표했습니다.`
+                : "1인 1회 투표할 수 있습니다."}
+            {!picked &&
+              sampleShop &&
+              " 투표는 이 브라우저에만 저장하며 실제 집계에 반영하지 않습니다."}
           </small>
         </div>
         <ul className="sm-tally" aria-label="지금까지 받은 표">
@@ -223,23 +225,21 @@ export function VotePanel({
           {round && (
             <>
               <div>
-                <dt>예약</dt>
+                <dt>예약 주문</dt>
                 <dd>
                   {shortDay(kstDay(new Date(round.opensAt)))}부터{" "}
                   {shortDay(kstDay(new Date(round.closesAt)))}까지
                 </dd>
               </div>
               <div>
-                <dt>보내는 날</dt>
+                <dt>발송 예정일</dt>
                 <dd>
-                  {shortDay(round.shipsOn)} ({weekday(round.shipsOn)}) 예정
+                  {shortDay(round.shipsOn)} ({weekday(round.shipsOn)})
                 </dd>
               </div>
               <div>
                 <dt>취소</dt>
-                <dd>
-                  재단 전날인 {shortDay(cancelUntil(round))}까지 바로 취소
-                </dd>
+                <dd>{shortDay(cancelUntil(round))}까지 즉시 취소 가능</dd>
               </div>
             </>
           )}

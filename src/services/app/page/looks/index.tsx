@@ -12,7 +12,7 @@ export default function Looks() {
   return (
     <AppScreen>
       <main className="shop-section sm-looks">
-        <h1 className="shop-page-title">날짜별 옷</h1>
+        <h1 className="shop-page-title">날짜별 코디</h1>
         <Suspense fallback={<div className="shop-loading" role="status" />}>
           <Days />
         </Suspense>

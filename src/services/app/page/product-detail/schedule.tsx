@@ -21,18 +21,20 @@ export function Schedule({
       <Steps round={round} now={now} />
       <dl>
         <div>
-          <dt>보내는 날</dt>
-          <dd>{longDay(round.shipsOn)} 예정</dd>
+          <dt>발송 예정일</dt>
+          <dd>{longDay(round.shipsOn)}</dd>
         </div>
         {state !== "closed" && (
           <div>
-            <dt>바로 취소</dt>
+            <dt>즉시 취소 기한</dt>
             <dd>{longDay(cancelUntil(round))}까지</dd>
           </div>
         )}
       </dl>
       {round.customerLimit !== null && state !== "closed" && (
-        <small>한 사람이 {round.customerLimit}개까지 살 수 있어요.</small>
+        <small>
+          1인당 최대 {round.customerLimit}개까지 주문할 수 있습니다.
+        </small>
       )}
     </section>
   );

@@ -43,7 +43,7 @@ export const Voting: Story = {
     await userEvent.click(canvas.getByRole("button", { name: other.length }));
     await userEvent.click(canvas.getByRole("button", { name: /투표하기$/ }));
     await expect(
-      await canvas.findByRole("button", { name: "투표했어요" }),
+      await canvas.findByRole("button", { name: "투표 완료" }),
     ).toBeDisabled();
     await expect(
       canvas.getByRole("button", {
@@ -143,7 +143,7 @@ export const MixedCart: Story = {
     ).toBeChecked();
     await userEvent.click(canvas.getByRole("radio", { name: /나눠 받기/ }));
     await expect(
-      await canvas.findByRole("heading", { name: "바로 보내요" }),
+      await canvas.findByRole("heading", { name: "바로 발송" }),
     ).toBeVisible();
   },
 };
@@ -193,16 +193,20 @@ export const Closed: Story = {
     await expect(
       await canvas.findByRole("region", { name: "예약 판매 진행표" }),
     ).toBeVisible();
-    await expect(canvas.queryByRole("button", { name: "예약하기" })).toBeNull();
-    await userEvent.click(canvas.getByRole("button", { name: /알림 받기/ }));
+    await expect(
+      canvas.queryByRole("button", { name: "담고 장바구니 보기" }),
+    ).toBeNull();
+    await userEvent.click(canvas.getByRole("button", { name: /알림 신청$/ }));
     const form = within(document.body);
     await userEvent.type(
       await form.findByRole("textbox", { name: /휴대폰 번호/ }),
       "010-0000-0000",
     );
     await userEvent.click(form.getByRole("checkbox"));
-    await userEvent.click(form.getByRole("button", { name: "알림 신청하기" }));
-    await expect(await canvas.findByText("알림 신청했어요")).toBeVisible();
+    await userEvent.click(
+      form.getByRole("button", { name: /알림 신청(하기| 체험)/ }),
+    );
+    await expect(await canvas.findByText("알림 신청 취소")).toBeVisible();
   },
 };
 export const Soon: Story = {

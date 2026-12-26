@@ -30,7 +30,7 @@ export function Steps({
   return (
     <div className="sm-steps">
       {sentence && (
-        <p role="status">{shipped ? "보냈어요" : stepSentence(round, now)}</p>
+        <p role="status">{shipped ? "발송 완료" : stepSentence(round, now)}</p>
       )}
       <ol>
         {steps.map(({ name, label, day, state }) => (
